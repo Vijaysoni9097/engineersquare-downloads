@@ -14,6 +14,25 @@ export function githubClient(token, fetcher = fetch) {
   };
 }
 
+export async function findRelease(api, repo, tag) {
+  const published = await api(`${repo}/releases/tags/${tag}`, 'GET', undefined, [404]);
+  if (published.status !== 404) return published.data;
+  // Draft releases use temporary untagged URLs until publication and are not
+  // returned by the by-tag endpoint. Recover them before retrying any uploads.
+  for (let page = 1; page <= 20; page++) {
+    const result = await api(`${repo}/releases?per_page=100&page=${page}`);
+    const found = result.data.find(release => release.tag_name === tag);
+    if (found) return found;
+    if (result.data.length < 100) return null;
+  }
+  throw Error('Too many releases to safely search for an existing draft.');
+}
+
+export function releaseDownloadUrl(tag, filename) {
+  assert(/^[A-Za-z0-9._+-]+$/.test(tag) && /^[A-Za-z0-9._+-]+$/.test(filename), 'Unsafe release URL component.');
+  return `https://github.com/${DOWNLOADS_REPOSITORY}/releases/download/${tag}/${filename}`;
+}
+
 export async function publishRelease(options) {
   const { productId, sourceCommit, directory, manifest, token, sourceToken, sourceRunId, sourceBranch, runAttempt = '1', seed = false } = options;
   const sourceRepository = SOURCE_REPOSITORIES[productId];
@@ -38,8 +57,8 @@ export async function publishRelease(options) {
   const api = githubClient(token);
   const repo = `/repos/${DOWNLOADS_REPOSITORY}`;
   const tag = `${productId}-v${manifest.version}-${sourceCommit.slice(0, 7)}-r${sourceRunId}-a${runAttempt}`;
-  const existing = await api(`${repo}/releases/tags/${tag}`, 'GET', undefined, [404]);
-  const release = existing.status === 404 ? (await api(`${repo}/releases`, 'POST', { tag_name: tag, target_commitish: 'main', name: `${productId} ${manifest.version} · ${sourceCommit.slice(0, 7)}`, body: `Verified Windows x64 and Apple-silicon Mac packages.\n\nSource commit: ${sourceCommit}\nBuild: ${run.html_url}\n\nInitial test installers: Windows publisher verification and Apple notarization are not included.`, draft: true, prerelease: false, make_latest: 'false' })).data : existing.data;
+  const existing = await findRelease(api, repo, tag);
+  let release = existing || (await api(`${repo}/releases`, 'POST', { tag_name: tag, target_commitish: 'main', name: `${productId} ${manifest.version} · ${sourceCommit.slice(0, 7)}`, body: `Verified Windows x64 and Apple-silicon Mac packages.\n\nSource commit: ${sourceCommit}\nBuild: ${run.html_url}\n\nInitial test installers: Windows publisher verification and Apple notarization are not included.`, draft: true, prerelease: false, make_latest: 'false' })).data;
   const uploadBase = release.upload_url.replace(/\{.*$/, '');
   assert(new URL(uploadBase).origin === 'https://uploads.github.com', 'Unexpected upload endpoint.');
   const assets = (await api(`${repo}/releases/${release.id}/assets?per_page=100`)).data;
@@ -60,7 +79,7 @@ export async function publishRelease(options) {
   const catalogue = { schemaVersion: 1, productId, version: manifest.version, sourceCommit, releaseTag: tag, buildStartedAt: run.run_started_at || run.created_at, publishedAt: release.created_at, files: [] };
   for (const file of files) {
     const asset = await upload(file.fileName, fs.createReadStream(file.file), file.bytes, file.sha256, file.platform === 'windows' ? 'application/vnd.microsoft.portable-executable' : file.fileName.endsWith('.zip') ? 'application/zip' : 'application/x-apple-diskimage');
-    catalogue.files.push({ productId, platform: file.platform, architecture: file.architecture, version: manifest.version, sourceCommit, buildUrl: run.html_url, url: asset.browser_download_url, sha256: file.sha256, bytes: file.bytes });
+    catalogue.files.push({ productId, platform: file.platform, architecture: file.architecture, version: manifest.version, sourceCommit, buildUrl: run.html_url, url: releaseDownloadUrl(tag, file.fileName), sha256: file.sha256, bytes: file.bytes });
   }
   validateCatalogue(catalogue, productId);
   const checksumText = files.map(file => `${file.sha256}  ${file.fileName}`).join('\n') + '\n';
@@ -68,6 +87,11 @@ export async function publishRelease(options) {
   await upload('SHA256SUMS', Buffer.from(checksumText), Buffer.byteLength(checksumText), null, 'text/plain');
   await upload('release-manifest.json', Buffer.from(publicManifest), Buffer.byteLength(publicManifest), null, 'application/json');
   if (release.draft) await api(`${repo}/releases/${release.id}`, 'PATCH', { draft: false, make_latest: 'false' });
+  release = (await api(`${repo}/releases/${release.id}`)).data;
+  for (const file of catalogue.files) {
+    const asset = release.assets.find(asset => asset.browser_download_url === file.url);
+    assert(asset && asset.state === 'uploaded' && asset.digest === `sha256:${file.sha256}` && asset.size === file.bytes, 'Published release URL or checksum differs from the verified package.');
+  }
   for (let attempt = 0; attempt < 5; attempt++) {
     if (!await stillCurrent()) { console.log('Newer source detected; release retained as history without replacing current downloads.'); return { skipped: true, release: release.html_url }; }
     const target = `${repo}/contents/catalogue/${productId}.json`;

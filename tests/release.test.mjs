@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { validateCatalogue, canPromote } from '../lib/catalogue.mjs';
 import { normalizePackages } from '../lib/packages.mjs';
+import { findRelease, releaseDownloadUrl } from '../scripts/publish-release.mjs';
 
 function catalogue() {
   const sourceCommit = 'a'.repeat(40), releaseTag = 'hisabpro-v1.0.4-aaaaaaa-r12-a1';
@@ -26,6 +27,15 @@ for (const [name, change] of [
 ]) test(`rejects ${name}`, () => { const c = catalogue(); change(c); assert.throws(() => validateCatalogue(c, 'hisabpro')); });
 test('an older build cannot replace a newer public release', () => { const current = catalogue(), older = catalogue(); older.buildStartedAt = '2026-12-01T11:00:00Z'; assert.equal(canPromote(current, older), false); });
 test('catalogue updates cannot overwrite another application', () => { const other = {...catalogue(), productId:'karivo'}; assert.throws(() => canPromote(catalogue(), other)); });
+test('recovers a draft release that is absent from the by-tag endpoint', async () => {
+ const draft={id:123,draft:true,tag_name:'hisabpro-v1.0.4-aaaaaaa-r12-a1'};
+ const api=async route=>route.includes('/releases/tags/')?{status:404,data:{}}:{status:200,data:[draft]};
+ assert.equal((await findRelease(api,'/repos/owner/downloads',draft.tag_name)).id,123);
+});
+test('uses the final tag URL instead of a temporary untagged draft URL',()=>{
+ assert.equal(releaseDownloadUrl('hisabpro-v1.0.4-aaaaaaa-r12-a1','HisabPro.exe'),'https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.0.4-aaaaaaa-r12-a1/HisabPro.exe');
+ assert.throws(()=>releaseDownloadUrl('../other','app.exe'));
+});
 test('normalization detects changed installer bytes before publishing', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'es-release-test-'));
   try {
