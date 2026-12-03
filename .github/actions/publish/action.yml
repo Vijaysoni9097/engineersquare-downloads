@@ -1,0 +1,40 @@
+name: Publish verified EngineerSquare desktop packages
+description: Publish a complete Windows/Mac pair and advance only its application catalogue.
+inputs:
+  product:
+    description: hisabpro, pharma-erp or karivo
+    required: true
+  manifest:
+    description: Verified complete release manifest
+    required: true
+  directory:
+    description: Directory containing the two installer files
+    required: true
+  app-id:
+    description: ID of the downloads-only publishing GitHub App
+    required: true
+  private-key:
+    description: Publishing App private key supplied through GitHub Actions Secrets
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Create a short-lived downloads-only token
+      id: publisher
+      uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+      with:
+        app-id: ${{ inputs.app-id }}
+        private-key: ${{ inputs.private-key }}
+        owner: Vijaysoni9097
+        repositories: engineersquare-downloads
+        permission-contents: write
+    - name: Publish complete release
+      shell: bash
+      env:
+        GH_TOKEN: ${{ steps.publisher.outputs.token }}
+        SOURCE_TOKEN: ${{ github.token }}
+        RELEASE_PRODUCT: ${{ inputs.product }}
+        RELEASE_MANIFEST: ${{ inputs.manifest }}
+        RELEASE_DIRECTORY: ${{ inputs.directory }}
+        PUBLISH_ACTION_PATH: ${{ github.action_path }}
+      run: node "$PUBLISH_ACTION_PATH/../../../scripts/publish-release.mjs" --product "$RELEASE_PRODUCT" --manifest "$RELEASE_MANIFEST" --directory "$RELEASE_DIRECTORY"
