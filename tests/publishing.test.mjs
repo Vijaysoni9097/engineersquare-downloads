@@ -15,8 +15,8 @@ async function fixture() {
  }
  return {directory,sourceCommit,manifest:{productId:'hisabpro',sourceCommit,version:'1.0.4',files}};
 }
-function server({failMac=false,newerSource=false}={}) {
- const calls=[],assets=[];let release;
+function server({failMac=false,newerSource=false,starter=false,mismatch=false}={}) {
+ const calls=[],assets=starter?[{id:99,name:'HisabPro.exe',state:'starter',size:7,digest:null}]:mismatch?[{id:99,name:'HisabPro.exe',state:'uploaded',size:10,digest:'sha256:'+('0'.repeat(64))}]:[];let release;
  const json=(status,data)=>({status,ok:status>=200&&status<300,json:async()=>structuredClone(data)});
  const fetcher=async(input,options={})=>{
   const url=new URL(input),method=options.method||'GET';calls.push(method+' '+url.pathname);
@@ -29,6 +29,7 @@ function server({failMac=false,newerSource=false}={}) {
    release={...JSON.parse(options.body),id:1,created_at:'2026-12-01T12:10:00Z',upload_url:'https://uploads.github.com/repos/Vijaysoni9097/engineersquare-downloads/releases/1/assets{?name}',assets,html_url:'https://github.com/Vijaysoni9097/engineersquare-downloads/releases/tag/untagged-123'};return json(201,release);
   }
   if(url.pathname.endsWith('/assets')&&method==='GET')return json(200,assets);
+  if(url.pathname.endsWith('/releases/assets/99')&&method==='DELETE'){assets.splice(assets.findIndex(a=>a.id===99),1);return {status:204,ok:true};}
   if(url.hostname==='uploads.github.com'){
    const name=url.searchParams.get('name'),parts=[];
    if(Buffer.isBuffer(options.body))parts.push(options.body);else for await(const chunk of options.body)parts.push(chunk);
@@ -69,5 +70,19 @@ test('a source commit superseded during the build cannot start publication',asyn
  try{
   const result=await publishRelease({...f,productId:'hisabpro',sourceToken:'source-test',token:'downloads-test',sourceRunId:'12',sourceBranch:'main',fetcher:s.fetcher});
   assert.equal(result.skipped,true);assert.equal(s.calls.some(c=>c.startsWith('POST ')||c.startsWith('PUT ')),false);
+ }finally{await fs.rm(f.directory,{recursive:true,force:true});}
+});
+test('recovers an unfinished draft starter with no completed checksum',async()=>{
+ const f=await fixture(),s=server({starter:true});
+ try{
+  const result=await publishRelease({...f,productId:'hisabpro',sourceToken:'source-test',token:'downloads-test',sourceRunId:'12',sourceBranch:'main',fetcher:s.fetcher});
+  assert.equal(result.files.length,2);assert.equal(s.calls.filter(c=>c.startsWith('DELETE ')).length,1);assert.equal(s.assets.length,4);
+ }finally{await fs.rm(f.directory,{recursive:true,force:true});}
+});
+test('never removes or overwrites an existing nonempty mismatched asset',async()=>{
+ const f=await fixture(),s=server({mismatch:true});
+ try{
+  await assert.rejects(publishRelease({...f,productId:'hisabpro',sourceToken:'source-test',token:'downloads-test',sourceRunId:'12',sourceBranch:'main',fetcher:s.fetcher}),/differs/);
+  assert.equal(s.calls.some(c=>c.startsWith('DELETE ')||c.startsWith('PUT ')),false);
  }finally{await fs.rm(f.directory,{recursive:true,force:true});}
 });

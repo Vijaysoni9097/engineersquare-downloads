@@ -63,9 +63,17 @@ export async function publishRelease(options) {
   assert(new URL(uploadBase).origin === 'https://uploads.github.com', 'Unexpected upload endpoint.');
   const assets = (await api(`${repo}/releases/${release.id}/assets?per_page=100`)).data;
   async function upload(name, data, size, hash, contentType) {
-    const prior = assets.find(asset => asset.name === name);
+    let prior = assets.find(asset => asset.name === name);
+    if (prior && release.draft && prior.state === 'starter' && !prior.digest) {
+      // GitHub can leave an unfinished starter after an interrupted upload.
+      // Its size can be the declared Content-Length, even though no verified
+      // asset exists. Published and uploaded assets are never removed.
+      await api(`${repo}/releases/assets/${prior.id}`, 'DELETE');
+      assets.splice(assets.indexOf(prior), 1);
+      prior = undefined;
+    }
     if (prior) {
-      assert(prior.state === 'uploaded' && prior.size === size && (!hash || prior.digest === `sha256:${hash}`), 'Existing release asset differs; use a new build attempt.');
+      assert(prior.state === 'uploaded' && prior.size === size && (!hash || prior.digest === `sha256:${hash}`), `Existing release asset ${name} differs (state ${prior.state}, size ${prior.size}); use a new build attempt.`);
       return prior;
     }
     assert(release.draft, 'Published releases are never overwritten.');
@@ -78,7 +86,7 @@ export async function publishRelease(options) {
   }
   const catalogue = { schemaVersion: 1, productId, version: manifest.version, sourceCommit, releaseTag: tag, buildStartedAt: run.run_started_at || run.created_at, publishedAt: release.created_at, files: [] };
   for (const file of files) {
-    const asset = await upload(file.fileName, fs.createReadStream(file.file), file.bytes, file.sha256, file.platform === 'windows' ? 'application/vnd.microsoft.portable-executable' : file.fileName.endsWith('.zip') ? 'application/zip' : 'application/x-apple-diskimage');
+    const asset = await upload(file.fileName, fs.readFileSync(file.file), file.bytes, file.sha256, file.platform === 'windows' ? 'application/vnd.microsoft.portable-executable' : file.fileName.endsWith('.zip') ? 'application/zip' : 'application/x-apple-diskimage');
     catalogue.files.push({ productId, platform: file.platform, architecture: file.architecture, version: manifest.version, sourceCommit, buildUrl: run.html_url, url: releaseDownloadUrl(tag, file.fileName), sha256: file.sha256, bytes: file.bytes });
   }
   validateCatalogue(catalogue, productId);
