@@ -34,11 +34,11 @@ export function releaseDownloadUrl(tag, filename) {
 }
 
 export async function publishRelease(options) {
-  const { productId, sourceCommit, directory, manifest, token, sourceToken, sourceRunId, sourceBranch, runAttempt = '1', seed = false } = options;
+  const { productId, sourceCommit, directory, manifest, token, sourceToken, sourceRunId, sourceBranch, runAttempt = '1', seed = false, fetcher = fetch } = options;
   const sourceRepository = SOURCE_REPOSITORIES[productId];
   assert(sourceRepository && /^[a-f0-9]{40}$/.test(sourceCommit) && /^\d+$/.test(String(sourceRunId)) && /^\d+$/.test(String(runAttempt)), 'Invalid publishing context.');
   const files = await normalizePackages(manifest, directory, productId, sourceCommit);
-  const source = githubClient(sourceToken);
+  const source = githubClient(sourceToken, fetcher);
   const { data: run } = await source(`/repos/${sourceRepository}/actions/runs/${sourceRunId}`);
   assert(run.head_sha === sourceCommit && run.repository.full_name === sourceRepository, 'Build evidence does not match the packages.');
   if (seed) assert(run.conclusion === 'success', 'The migrated release must have successful build evidence.');
@@ -54,7 +54,7 @@ export async function publishRelease(options) {
     return branch.commit.sha === sourceCommit;
   }
   if (!await stillCurrent()) { console.log('A newer source commit exists; keeping the current public downloads.'); return { skipped: true }; }
-  const api = githubClient(token);
+  const api = githubClient(token, fetcher);
   const repo = `/repos/${DOWNLOADS_REPOSITORY}`;
   const tag = `${productId}-v${manifest.version}-${sourceCommit.slice(0, 7)}-r${sourceRunId}-a${runAttempt}`;
   const existing = await findRelease(api, repo, tag);
@@ -70,7 +70,7 @@ export async function publishRelease(options) {
     }
     assert(release.draft, 'Published releases are never overwritten.');
     console.log(`Uploading ${productId}: ${name}`);
-    const response = await fetch(`${uploadBase}?name=${encodeURIComponent(name)}`, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(900000), headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': contentType, 'Content-Length': String(size) }, body: data, ...(typeof data === 'string' || Buffer.isBuffer(data) ? {} : { duplex: 'half' }) });
+    const response = await fetcher(`${uploadBase}?name=${encodeURIComponent(name)}`, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(900000), headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': contentType, 'Content-Length': String(size) }, body: data, ...(typeof data === 'string' || Buffer.isBuffer(data) ? {} : { duplex: 'half' }) });
     const asset = await response.json();
     assert(response.ok, `Asset upload failed (${response.status}): ${asset.message || name}`);
     assert(asset.state === 'uploaded' && asset.size === size && (!hash || asset.digest === `sha256:${hash}`), 'GitHub asset digest or size does not match.');
