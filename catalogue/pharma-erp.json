@@ -3,9 +3,9 @@
   "productId": "pharma-erp",
   "version": "0.2.3",
   "sourceCommit": "4c1adeaf086ac7879e1500c67e2e4e1505757add",
-  "releaseTag": "pharma-erp-v0.2.3-4c1adea-r47090267841-a1",
-  "buildStartedAt": "2026-12-03T10:51:48Z",
-  "publishedAt": "2026-12-06T09:01:31Z",
+  "releaseTag": "pharma-erp-v0.2.3-4c1adea-r47090267841-a2",
+  "buildStartedAt": "2026-12-06T09:05:56Z",
+  "publishedAt": "2026-12-06T09:06:28Z",
   "files": [
     {
       "productId": "pharma-erp",
@@ -14,7 +14,7 @@
       "version": "0.2.3",
       "sourceCommit": "4c1adeaf086ac7879e1500c67e2e4e1505757add",
       "buildUrl": "https://github.com/vijaysoni9097-stack/erp/actions/runs/47090267841",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/pharma-erp-v0.2.3-4c1adea-r47090267841-a1/PHARMA-ERP-0.2.3-windows-x64-setup.exe",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/pharma-erp-v0.2.3-4c1adea-r47090267841-a2/PHARMA-ERP-0.2.3-windows-x64-setup.exe",
       "sha256": "5ee9e9d8577f58346de1fde12e299121212f21ab9b146cf39f4f8fec97531f2f",
       "bytes": 139106376
     },
@@ -25,7 +25,7 @@
       "version": "0.2.3",
       "sourceCommit": "4c1adeaf086ac7879e1500c67e2e4e1505757add",
       "buildUrl": "https://github.com/vijaysoni9097-stack/erp/actions/runs/47090267841",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/pharma-erp-v0.2.3-4c1adea-r47090267841-a1/PHARMA-ERP-0.2.3-mac-arm64.zip",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/pharma-erp-v0.2.3-4c1adea-r47090267841-a2/PHARMA-ERP-0.2.3-mac-arm64.zip",
       "sha256": "7de0b160c7e6258fabf8c687971a9a0b6be05a37cfa73b05e6cd5846fa599f1c",
       "bytes": 136596644
     }
