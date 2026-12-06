@@ -26,4 +26,4 @@ HisabPro and Karivo publish from `main`. PharmaERP publishes from its current `f
 
 Run publishing checks locally with `node --test tests/*.test.mjs`.
 
-Vercel Blob copies are retained during migration. Deleting those copies is a separate later step.
+The former Vercel Blob downloads store and its obsolete installer copies have been removed after verification of all six live GitHub downloads. Downloads and publishing use GitHub only.
