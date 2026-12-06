@@ -3,9 +3,9 @@
   "productId": "karivo",
   "version": "0.8.1",
   "sourceCommit": "49e3fbebbfe99bc7b154159f20e9d055b4c07916",
-  "releaseTag": "karivo-v0.8.1-49e3fbe-r47090247775-a1",
-  "buildStartedAt": "2026-12-03T10:51:41Z",
-  "publishedAt": "2026-12-06T08:59:51Z",
+  "releaseTag": "karivo-v0.8.1-49e3fbe-r47090247775-a2",
+  "buildStartedAt": "2026-12-06T09:05:52Z",
+  "publishedAt": "2026-12-06T09:06:02Z",
   "files": [
     {
       "productId": "karivo",
@@ -14,7 +14,7 @@
       "version": "0.8.1",
       "sourceCommit": "49e3fbebbfe99bc7b154159f20e9d055b4c07916",
       "buildUrl": "https://github.com/vijaysoni9097-stack/karivo/actions/runs/47090247775",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/karivo-v0.8.1-49e3fbe-r47090247775-a1/Karivo-0.8.1-windows-x64-setup.exe",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/karivo-v0.8.1-49e3fbe-r47090247775-a2/Karivo-0.8.1-windows-x64-setup.exe",
       "sha256": "7c4936f78bb53318fd6ecead2a8952fff5f5592180c715291b891ae20539cdb5",
       "bytes": 4188267
     },
@@ -25,7 +25,7 @@
       "version": "0.8.1",
       "sourceCommit": "49e3fbebbfe99bc7b154159f20e9d055b4c07916",
       "buildUrl": "https://github.com/vijaysoni9097-stack/karivo/actions/runs/47090247775",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/karivo-v0.8.1-49e3fbe-r47090247775-a1/Karivo-0.8.1-mac-arm64.zip",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/karivo-v0.8.1-49e3fbe-r47090247775-a2/Karivo-0.8.1-mac-arm64.zip",
       "sha256": "10809e9bee8525cb57bb056f6b05410bcaa10dc1c5a84e4e6957a0040dede8d7",
       "bytes": 5892196
     }
