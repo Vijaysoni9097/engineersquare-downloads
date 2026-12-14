@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "productId": "hisabpro",
   "version": "1.0.8",
-  "sourceCommit": "ba8a5ed7c73b82d7cf01f5b5c868db1fc2e19882",
-  "releaseTag": "hisabpro-v1.0.8-ba8a5ed-r49313638375-a1",
-  "buildStartedAt": "2026-12-14T14:49:20Z",
-  "publishedAt": "2026-12-14T14:54:37Z",
+  "sourceCommit": "036d055e3bca0898632f4bb6975328eefdd3977a",
+  "releaseTag": "hisabpro-v1.0.8-036d055-r49317454900-a1",
+  "buildStartedAt": "2026-12-14T15:07:14Z",
+  "publishedAt": "2026-12-14T15:19:41Z",
   "files": [
     {
       "productId": "hisabpro",
       "platform": "macos",
       "architecture": "arm64",
       "version": "1.0.8",
-      "sourceCommit": "ba8a5ed7c73b82d7cf01f5b5c868db1fc2e19882",
-      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/49313638375",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.0.8-ba8a5ed-r49313638375-a1/HisabPro-1.0.8-mac-arm64.zip",
-      "sha256": "deba0dfecc0acd1419e7451c816c6c1cdd86a8582939d37ddbaf364d23549672",
-      "bytes": 65002372
+      "sourceCommit": "036d055e3bca0898632f4bb6975328eefdd3977a",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/49317454900",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.0.8-036d055-r49317454900-a1/HisabPro-1.0.8-mac-arm64.zip",
+      "sha256": "15f20a19294c4938b8e63b566ea9a521b375249b14c323a4e869cad6244c6da3",
+      "bytes": 65002740
     },
     {
       "productId": "hisabpro",
       "platform": "windows",
       "architecture": "x64",
       "version": "1.0.8",
-      "sourceCommit": "ba8a5ed7c73b82d7cf01f5b5c868db1fc2e19882",
-      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/49313638375",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.0.8-ba8a5ed-r49313638375-a1/HisabPro-Setup-x64.exe",
-      "sha256": "4838b53a062bfb782db5efc960c39620813d6c7bf87b4cb72cf4bc6d24895095",
-      "bytes": 47097012
+      "sourceCommit": "036d055e3bca0898632f4bb6975328eefdd3977a",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/49317454900",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.0.8-036d055-r49317454900-a1/HisabPro-Setup-x64.exe",
+      "sha256": "6a9451771b41aeec7d4a366f87d4c505a011244ded12e6c2d478f93a53d03696",
+      "bytes": 47092770
     }
   ]
 }
