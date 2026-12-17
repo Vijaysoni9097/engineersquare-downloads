@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "productId": "pharma-erp",
   "version": "0.2.7",
-  "sourceCommit": "d512cb17b0de9127e1af87882ef2f7bc91eb3b5f",
-  "releaseTag": "pharma-erp-v0.2.7-d512cb1-r49854523401-a4",
-  "buildStartedAt": "2026-12-16T17:54:09Z",
-  "publishedAt": "2026-12-16T18:10:02Z",
+  "sourceCommit": "799e7fe9d8111e1b44f4fa43b7c830a4ac28e097",
+  "releaseTag": "pharma-erp-v0.2.7-799e7fe-r49971008482-a1",
+  "buildStartedAt": "2026-12-17T03:51:25Z",
+  "publishedAt": "2026-12-17T03:57:01Z",
   "files": [
     {
       "productId": "pharma-erp",
       "platform": "windows",
       "architecture": "x64",
       "version": "0.2.7",
-      "sourceCommit": "d512cb17b0de9127e1af87882ef2f7bc91eb3b5f",
-      "buildUrl": "https://github.com/vijaysoni9097-stack/erp/actions/runs/49854523401",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/pharma-erp-v0.2.7-d512cb1-r49854523401-a4/Pre-clinic-0.2.7-windows-x64-setup.exe",
-      "sha256": "1234d7aef9f61cecfc67ff877b22ae4fa5e5da65c633a603c74a85c464d2c5cf",
-      "bytes": 139345212
+      "sourceCommit": "799e7fe9d8111e1b44f4fa43b7c830a4ac28e097",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/erp/actions/runs/49971008482",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/pharma-erp-v0.2.7-799e7fe-r49971008482-a1/Pre-clinic-0.2.7-windows-x64-setup.exe",
+      "sha256": "b6482dc9b27d22ddd302095c82d1a1b39b0afd4cdf79512891c935fb4fd0fbe0",
+      "bytes": 139347121
     },
     {
       "productId": "pharma-erp",
       "platform": "macos",
       "architecture": "arm64",
       "version": "0.2.7",
-      "sourceCommit": "d512cb17b0de9127e1af87882ef2f7bc91eb3b5f",
-      "buildUrl": "https://github.com/vijaysoni9097-stack/erp/actions/runs/49854523401",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/pharma-erp-v0.2.7-d512cb1-r49854523401-a4/Pre-clinic-0.2.7-mac-arm64.zip",
-      "sha256": "f079f0d94b9873bcca5c4921ce6405a6ff92577de074fb9911accacccf94bdf5",
-      "bytes": 136921904
+      "sourceCommit": "799e7fe9d8111e1b44f4fa43b7c830a4ac28e097",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/erp/actions/runs/49971008482",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/pharma-erp-v0.2.7-799e7fe-r49971008482-a1/Pre-clinic-0.2.7-mac-arm64.zip",
+      "sha256": "c40bc9348e11c0ede06663c6306c340f1793a2c7f24f1275978f03ac51cbb701",
+      "bytes": 136925580
     }
   ]
 }
