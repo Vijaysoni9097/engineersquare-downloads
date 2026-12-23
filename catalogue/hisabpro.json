@@ -3,9 +3,9 @@
   "productId": "hisabpro",
   "version": "1.1.0",
   "sourceCommit": "e2edc2c18f2b3d1feec596a7f4e2d66b14255511",
-  "releaseTag": "hisabpro-v1.1.0-e2edc2c-r50980116787-a1",
-  "buildStartedAt": "2026-12-22T05:20:58Z",
-  "publishedAt": "2026-12-22T05:28:25Z",
+  "releaseTag": "hisabpro-v1.1.0-e2edc2c-r51097718685-a2",
+  "buildStartedAt": "2026-12-23T03:49:46Z",
+  "publishedAt": "2026-12-23T03:53:42Z",
   "files": [
     {
       "productId": "hisabpro",
@@ -13,9 +13,9 @@
       "architecture": "arm64",
       "version": "1.1.0",
       "sourceCommit": "e2edc2c18f2b3d1feec596a7f4e2d66b14255511",
-      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/50980116787",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.1.0-e2edc2c-r50980116787-a1/HisabERP-1.1.0-mac-arm64.zip",
-      "sha256": "17a3587f4de4f4f8377bbcaf1809e93d15f272cce1f2eb67dcac4a49375afa13",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/51097718685",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.1.0-e2edc2c-r51097718685-a2/HisabERP-1.1.0-mac-arm64.zip",
+      "sha256": "e1e7e032fca33d7472dfcc24175e2a101d4e468ff89f6d12f56f9e35194a5c06",
       "bytes": 65032394
     },
     {
@@ -24,10 +24,10 @@
       "architecture": "x64",
       "version": "1.1.0",
       "sourceCommit": "e2edc2c18f2b3d1feec596a7f4e2d66b14255511",
-      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/50980116787",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.1.0-e2edc2c-r50980116787-a1/HisabERP-Setup-x64.exe",
-      "sha256": "6a45e61dec4b742edae64a3afa583183a0570f97aeff96ac99d4c8072c45f95c",
-      "bytes": 47100932
+      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/51097718685",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.1.0-e2edc2c-r51097718685-a2/HisabERP-Setup-x64.exe",
+      "sha256": "af80899696d3eb89b6ebd1c8a9db965c4767eca12d7096a8aafaf9b2a89ce1e1",
+      "bytes": 47100931
     }
   ]
 }
