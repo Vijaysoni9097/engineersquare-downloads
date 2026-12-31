@@ -2,7 +2,7 @@ name: Publish verified EngineerSquare desktop packages
 description: Publish a complete Windows/Mac pair and advance only its application catalogue.
 inputs:
   product:
-    description: hisabpro, pharma-erp or karivo
+    description: hisabpro, pharma-erp, karivo or kavora
     required: true
   manifest:
     description: Verified complete release manifest
