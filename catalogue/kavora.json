@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "productId": "kavora",
+  "version": "0.1.0",
+  "sourceCommit": "4bc86fe0a315a8767990c6c6a090e689a8a2e413",
+  "releaseTag": "kavora-v0.1.0-4bc86fe-r52934751265-a1",
+  "buildStartedAt": "2026-12-31T08:52:31Z",
+  "publishedAt": "2026-12-31T08:58:45Z",
+  "files": [
+    {
+      "productId": "kavora",
+      "platform": "windows",
+      "architecture": "x64",
+      "version": "0.1.0",
+      "sourceCommit": "4bc86fe0a315a8767990c6c6a090e689a8a2e413",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/RestraERP/actions/runs/52934751265",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/kavora-v0.1.0-4bc86fe-r52934751265-a1/Kavora-0.1.0-windows-x64.exe",
+      "sha256": "b9e059e771f8f618f86edfaafa7cd74f4e1435650864444d90528d061dd07e39",
+      "bytes": 122034273
+    },
+    {
+      "productId": "kavora",
+      "platform": "macos",
+      "architecture": "arm64",
+      "version": "0.1.0",
+      "sourceCommit": "4bc86fe0a315a8767990c6c6a090e689a8a2e413",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/RestraERP/actions/runs/52934751265",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/kavora-v0.1.0-4bc86fe-r52934751265-a1/Kavora-0.1.0-macos-arm64.dmg",
+      "sha256": "827100e306c32af088486a80402e73aa14ad1464e9e42af57711fae79fe639e6",
+      "bytes": 43418363
+    }
+  ]
+}
