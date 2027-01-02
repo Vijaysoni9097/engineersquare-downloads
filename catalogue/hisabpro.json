@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
   "productId": "hisabpro",
-  "version": "1.1.0",
-  "sourceCommit": "e2edc2c18f2b3d1feec596a7f4e2d66b14255511",
-  "releaseTag": "hisabpro-v1.1.0-e2edc2c-r51097718685-a2",
-  "buildStartedAt": "2026-12-23T03:49:46Z",
-  "publishedAt": "2026-12-23T03:53:42Z",
+  "version": "1.1.1",
+  "sourceCommit": "16358354998e7785245170aa8fc2886de6ea73c3",
+  "releaseTag": "hisabpro-v1.1.1-1635835-r53313039282-a1",
+  "buildStartedAt": "2027-01-02T14:49:26Z",
+  "publishedAt": "2027-01-02T15:02:05Z",
   "files": [
     {
       "productId": "hisabpro",
       "platform": "macos",
       "architecture": "arm64",
-      "version": "1.1.0",
-      "sourceCommit": "e2edc2c18f2b3d1feec596a7f4e2d66b14255511",
-      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/51097718685",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.1.0-e2edc2c-r51097718685-a2/HisabERP-1.1.0-mac-arm64.zip",
-      "sha256": "e1e7e032fca33d7472dfcc24175e2a101d4e468ff89f6d12f56f9e35194a5c06",
-      "bytes": 65032394
+      "version": "1.1.1",
+      "sourceCommit": "16358354998e7785245170aa8fc2886de6ea73c3",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/53313039282",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.1.1-1635835-r53313039282-a1/HisabERP-1.1.1-mac-arm64.zip",
+      "sha256": "a494715295c10929007c567267ce335e70ea3bf291d2fdcb0fbe573ff14a555d",
+      "bytes": 65038692
     },
     {
       "productId": "hisabpro",
       "platform": "windows",
       "architecture": "x64",
-      "version": "1.1.0",
-      "sourceCommit": "e2edc2c18f2b3d1feec596a7f4e2d66b14255511",
-      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/51097718685",
-      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.1.0-e2edc2c-r51097718685-a2/HisabERP-Setup-x64.exe",
-      "sha256": "af80899696d3eb89b6ebd1c8a9db965c4767eca12d7096a8aafaf9b2a89ce1e1",
-      "bytes": 47100931
+      "version": "1.1.1",
+      "sourceCommit": "16358354998e7785245170aa8fc2886de6ea73c3",
+      "buildUrl": "https://github.com/vijaysoni9097-stack/HisabPro/actions/runs/53313039282",
+      "url": "https://github.com/Vijaysoni9097/engineersquare-downloads/releases/download/hisabpro-v1.1.1-1635835-r53313039282-a1/HisabERP-Setup-x64.exe",
+      "sha256": "09feb289b4fdd9159d1b3b283fe7bada02735dffd6bb543008aa106cea1b0d58",
+      "bytes": 47108872
     }
   ]
 }
